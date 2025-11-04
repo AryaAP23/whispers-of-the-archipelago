@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://cinj0am02jlhn"]
+
+[ext_resource type="PackedScene" uid="uid://nd3yuth0ljcr" path="res://Assets/Pos_Ronda.glb" id="1_d7mxn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jr3ly"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_o6j2w"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Pos_Ronda" parent="." instance=ExtResource("1_d7mxn")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pos_Ronda"]
+transform = Transform3D(175.375, 0, 0, 0, 128.21, 0, 0, 0, 248.205, 0, 63.894356, 9.55835)
+visible = false
+mesh = SubResource("BoxMesh_jr3ly")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Pos_Ronda/MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pos_Ronda/MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_o6j2w")

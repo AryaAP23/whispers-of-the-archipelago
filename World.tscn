@@ -1,0 +1,66 @@
+[gd_scene load_steps=12 format=3 uid="uid://y5k0fcrb36l0"]
+
+[ext_resource type="PackedScene" uid="uid://cl8xaeqykmsn3" path="res://Assets/Cpt1_Desa.glb" id="1_bcbcq"]
+[ext_resource type="PackedScene" uid="uid://c6fr6yif8eccr" path="res://Balai_Desa.tscn" id="2_js7pq"]
+[ext_resource type="PackedScene" uid="uid://c1517odiiuhx2" path="res://Player.tscn" id="3_eu7l1"]
+[ext_resource type="PackedScene" uid="uid://ra6oe7dbp3ov" path="res://Rumah_warga_1.tscn" id="3_p1v5b"]
+[ext_resource type="PackedScene" uid="uid://g8b56pjhmd3f" path="res://Rumah_warga_2.tscn" id="4_wygdx"]
+[ext_resource type="PackedScene" uid="uid://cinj0am02jlhn" path="res://Pos_Ronda.tscn" id="5_p1v5b"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_roixa"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_lt1r7"]
+sky_material = SubResource("ProceduralSkyMaterial_roixa")
+
+[sub_resource type="Environment" id="Environment_p50we"]
+background_mode = 2
+sky = SubResource("Sky_lt1r7")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lt1r7"]
+size = Vector2(3800, 3800)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lt1r7"]
+data = PackedVector3Array(1900, 0, 1900, -1900, 0, 1900, 1900, 0, -1900, -1900, 0, 1900, -1900, 0, -1900, 1900, 0, -1900)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_p50we")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Cpt1_Desa" parent="." instance=ExtResource("1_bcbcq")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cpt1_Desa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3154831, 0)
+visible = false
+mesh = SubResource("PlaneMesh_lt1r7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cpt1_Desa/MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cpt1_Desa/MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_lt1r7")
+
+[node name="Node3D" parent="Cpt1_Desa" instance=ExtResource("2_js7pq")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 663.2428, 1.0791931, 492.32492)
+
+[node name="Node3D2" parent="Cpt1_Desa" instance=ExtResource("3_p1v5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -666.98724, -1.3471069, 829.1364)
+
+[node name="Node3D3" parent="Cpt1_Desa" instance=ExtResource("4_wygdx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -439.7234, -2.5710526, -98.77511)
+
+[node name="Node3D4" parent="Cpt1_Desa" instance=ExtResource("4_wygdx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1145.9978, -2.5710526, 99.060905)
+
+[node name="Node3D5" parent="Cpt1_Desa" instance=ExtResource("5_p1v5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -231.12949, -1.1047134, -784.0639)
+
+[node name="Player" parent="." instance=ExtResource("3_eu7l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.285698, 0)

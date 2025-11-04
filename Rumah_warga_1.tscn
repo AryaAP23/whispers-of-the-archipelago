@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://ra6oe7dbp3ov"]
+
+[ext_resource type="PackedScene" uid="uid://q33adslcf2is" path="res://Assets/RumahWarga_1.glb" id="1_ily6s"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_qeeqh"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_mxf1j"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_q7tfb"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="RumahWarga_1" parent="." instance=ExtResource("1_ily6s")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RumahWarga_1"]
+transform = Transform3D(974.085, 0, 0, 0, 100, 0, 0, 0, 278.919, -66.70831, 45.62387, 76.78606)
+visible = false
+mesh = SubResource("BoxMesh_qeeqh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="RumahWarga_1/MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RumahWarga_1/MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_mxf1j")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="RumahWarga_1"]
+transform = Transform3D(311.635, 0, 0, 0, 100, 0, 0, 0, 508.009, 269.08252, 45.62387, -53.13263)
+visible = false
+mesh = SubResource("BoxMesh_qeeqh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="RumahWarga_1/MeshInstance3D2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RumahWarga_1/MeshInstance3D2/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_q7tfb")
